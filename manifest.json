@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.aeonarc.gaomon-s620",
   "name": "GAOMON S620",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Aeon Arc",
   "license": "MIT",
   "description": "Screen mapping, rotation, pressure range and express keys of the GAOMON S620 pen tablet in the Omarchy bar, on the kernel driver and without the vendor's driver.",
