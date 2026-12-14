@@ -94,7 +94,7 @@ Item {
   // once the backend is no longer OTD.
   function otdPending() {
     if (root._otdJobRunning) return true
-    for (var i = 0; i < root._queue.length; i++) if (root._queue[i].otd) return true
+    for (let i = 0; i < root._queue.length; i++) if (root._queue[i].otd) return true
     return false
   }
 
@@ -139,7 +139,7 @@ Item {
   }
 
   function runJobs(jobs) {
-    for (var i = 0; i < jobs.length; i++) {
+    for (let i = 0; i < jobs.length; i++) {
       if (jobs[i].detached) Quickshell.execDetached(jobs[i].argv)
       else root.run(jobs[i].argv)
     }
@@ -168,7 +168,7 @@ Item {
     if (settings) root.runJobs(Model.keyCommands(settings, key.pressed, root.profile.keys))
     // Profile keys change the profile instead of sending input.
     if (key.pressed) {
-      var next = Model.keyProfile(settings, root.profile, root.monitors, Model.backendOf(root.tablet))
+      const next = Model.keyProfile(settings, root.profile, root.monitors, Model.backendOf(root.tablet))
       if (next !== null) root.commit(next)
     }
   }
@@ -176,7 +176,7 @@ Item {
   // A tablet unplugged or a helper gone with a key down never sends its
   // release; send the release matching each recorded press.
   function releaseKeys() {
-    for (var i = 0; i < root.heldKeys.length; i++) {
+    for (let i = 0; i < root.heldKeys.length; i++) {
       if (root.heldKeys[i]) root.runJobs(Model.keyCommands(root.heldKeys[i], false, root.profile.keys))
     }
     root.heldKeys = Model.emptyKeys()
@@ -269,7 +269,7 @@ Item {
       // backend-change path already queued a fresh apply.
       var current = Model.backendOf(root.tablet) === "otd" && root._otdReadGeneration === root._backendGeneration
       if (current && exitCode === 0) {
-        var plan = Model.applyPlan(root.profile, root.monitors, "otd", otdStdout.text, !root._hasProfile)
+        const plan = Model.applyPlan(root.profile, root.monitors, "otd", otdStdout.text, !root._hasProfile)
         if (plan.changed) root.run([root.helperPath, "otd-apply", JSON.stringify(plan.document)], true)
         if (plan.lua !== null && plan.lua !== undefined) root.run(["hyprctl", "eval", plan.lua])
         if (plan.note !== "") root.lastError = plan.note
