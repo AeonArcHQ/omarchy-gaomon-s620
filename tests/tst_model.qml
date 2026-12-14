@@ -45,8 +45,8 @@ TestCase {
 
   function test_every_error_has_a_notice() {
     var codes = ["missing", "access-denied", "nonsense"]
-    for (var i = 0; i < codes.length; i++) {
-      var s = Model.applyLine(null, line({ ok: false, error: codes[i] }))
+    for (let i = 0; i < codes.length; i++) {
+      const s = Model.applyLine(null, line({ ok: false, error: codes[i] }))
       verify(Model.tooltip(s).indexOf("undefined") === -1, codes[i])
     }
     compare(Model.applyLine(null, "not json").connection, "error")
@@ -152,7 +152,7 @@ TestCase {
   function test_hold_actions_are_gone() {
     var values = Model.ACTIONS.map(function(a) { return a.value })
     var removed = ["pan", "shift", "ctrl", "alt"]
-    for (var i = 0; i < removed.length; i++) verify(values.indexOf(removed[i]) === -1, removed[i])
+    for (let i = 0; i < removed.length; i++) verify(values.indexOf(removed[i]) === -1, removed[i])
     // A profile that still uses one falls back to the key's default.
     var p = Model.normalizeProfile({ keys: [{ action: "pan" }, { action: "shift" }, { action: "ctrl" }, { action: "alt" }] })
     compare(p.keys[0].action, "undo")
@@ -173,11 +173,11 @@ TestCase {
       lock: ["omarchy-system-lock"],
       suspend: ["systemctl", "suspend"]
     }
-    for (var value in presets) {
+    for (const value in presets) {
       compare(Model.keyCommands({ action: value, text: "" }, true),
         [{ detached: true, argv: presets[value] }], value)
       compare(Model.keyCommands({ action: value, text: "" }, false), [], value)
-      var key = Model.normalizeProfile({ keys: [{ action: value }] }).keys[0]
+      const key = Model.normalizeProfile({ keys: [{ action: value }] }).keys[0]
       compare(key.action, value, value)
       verify(Model.actionFor(value).label !== "", value)
     }
@@ -480,7 +480,7 @@ TestCase {
   })
 
   function otdProfile(plan) {
-    for (var i = 0; i < plan.document.Profiles.length; i++)
+    for (let i = 0; i < plan.document.Profiles.length; i++)
       if (plan.document.Profiles[i].Tablet === "Gaomon S620") return plan.document.Profiles[i]
     return null
   }

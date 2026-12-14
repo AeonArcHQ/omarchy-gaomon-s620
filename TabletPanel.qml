@@ -1,6 +1,5 @@
+pragma ComponentBehavior: Bound
 import QtQuick
-import Quickshell
-import Quickshell.Io
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
@@ -56,7 +55,7 @@ Panel {
     id: s620
   }
 
-  IpcHandler {
+  Commons.ShellIpc {
     target: root.ipcTarget
     function open(): void { root.open() }
     function close(): void { root.close() }
@@ -280,7 +279,7 @@ Panel {
               delegate: Column {
                 id: keyRow
                 required property int index
-                readonly property var key: root.p.keys[index]
+                readonly property var key: root.p.keys[keyRow.index]
                 readonly property bool needsText: key.action === "shortcut" || key.action === "command"
 
                 width: parent ? parent.width : 0
@@ -384,6 +383,7 @@ Panel {
 
   // A titled block, laid out like the sections of omarchy.monitor.
   component Section: Column {
+    id: section
     property string title: ""
     property string note: ""
     default property alias rows: body.data
@@ -392,11 +392,11 @@ Panel {
     spacing: Style.space(6)
 
     PanelSeparator { width: parent.width; foreground: root.fg }
-    PanelSectionHeader { text: parent.title; foreground: root.fg; fontFamily: root.fontFamily }
+    PanelSectionHeader { text: section.title; foreground: root.fg; fontFamily: root.fontFamily }
     Text {
       width: parent.width
-      visible: parent.note !== ""
-      text: parent.note
+      visible: section.note !== ""
+      text: section.note
       color: root.dim
       font.family: root.fontFamily
       font.pixelSize: Style.font.caption
@@ -582,13 +582,14 @@ Panel {
       Repeater {
         model: Model.KEY_COUNT
         delegate: Rectangle {
+          id: keyMark
           required property int index
           width: Style.space(4)
           height: width
           radius: 1
           color: root.dim
-          x: root.p.rotation === 2 ? areaMap.width - Style.space(10) - (4 - index) * Style.space(7)
-            : Style.space(10) + index * Style.space(7)
+          x: root.p.rotation === 2 ? areaMap.width - Style.space(10) - (4 - keyMark.index) * Style.space(7)
+            : Style.space(10) + keyMark.index * Style.space(7)
           y: root.p.rotation === 2 ? areaMap.height - Style.space(14) : Style.space(10)
         }
       }
@@ -640,8 +641,8 @@ Panel {
         // small interface scale.
         width: Math.max(24, Style.space(28))
         height: width
-        x: (areaMap.areaMm.x + areaMap.areaMm.width * modelData.fx) * areaMap.pxPerMm - width / 2
-        y: (areaMap.areaMm.y + areaMap.areaMm.height * modelData.fy) * areaMap.pxPerMm - height / 2
+        x: (areaMap.areaMm.x + areaMap.areaMm.width * handle.modelData.fx) * areaMap.pxPerMm - width / 2
+        y: (areaMap.areaMm.y + areaMap.areaMm.height * handle.modelData.fy) * areaMap.pxPerMm - height / 2
 
         Rectangle {
           anchors.centerIn: parent
